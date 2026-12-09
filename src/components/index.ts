@@ -13,3 +13,4 @@ export { GridServices } from './GridServices';
 export { ModalService } from './ModalService';
 export { default as IndependenceBanner } from './IndependenceBanner';
 export { default as ConfettiPatrio } from './ConfettiPatrio';
+export { default as LogoLoader } from './LogoLoader';

@@ -2,7 +2,7 @@
 @import 'tailwindcss';
 
 /* Configurar dark mode como class en Tailwind v4 */
-@variant dark (&:is(.dark, .dark *));
+@custom-variant dark (&:is(.dark, .dark *));
 
 @utility container {
 	@apply mx-auto px-4 sm:px-6 lg:px-8;
@@ -43,4 +43,3 @@
 .cursor-e-resize {
 	cursor: e-resize;
 }
-

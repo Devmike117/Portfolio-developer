@@ -15,6 +15,7 @@ import {
 	ConfettiPatrio,
 	HalloweenGhost,
 	DiaDeMuertos,
+	LogoLoader,
 } from './components';
 import { getSeasonalTheme } from './utils/seasonalTheme';
 import type { Project, Service } from './types';
@@ -25,6 +26,9 @@ function App() {
 		useState<Project | null>(null);
 	const [selectedService, setSelectedService] =
 		useState<Service | null>(null);
+
+	{/* Estado del loader: loading -> leaving (fade out) -> done (desmontado) */}
+	const [loaderPhase, setLoaderPhase] = useState<'loading' | 'leaving' | 'done'>('loading');
 
 	{/* Detectar tema estacional activo según la fecha actual */}
 	const [seasonalTheme] = useState(() => getSeasonalTheme());
@@ -54,8 +58,36 @@ function App() {
 		}
 	}, [darkMode]);
 
+	{/* Mostrar el loader y hasta que cargue la página */}
+	useEffect(() => {
+		let cancelled = false;
+		let fadeTimer: ReturnType<typeof setTimeout>;
+
+		const minDelay = new Promise<void>((resolve) => setTimeout(resolve, 3000));
+		const pageLoaded = new Promise<void>((resolve) => {
+			if (document.readyState === 'complete') resolve();
+			else window.addEventListener('load', () => resolve(), { once: true });
+		});
+
+		Promise.all([minDelay, pageLoaded]).then(() => {
+			if (cancelled) return;
+			setLoaderPhase('leaving');
+			fadeTimer = setTimeout(() => setLoaderPhase('done'), 500);
+		});
+
+		return () => {
+			cancelled = true;
+			clearTimeout(fadeTimer);
+		};
+	}, []);
+
 	return (
 		<>
+			{/* Loader con el logo */}
+			{loaderPhase !== 'done' && (
+				<LogoLoader visible={loaderPhase === 'loading'} />
+			)}
+
 			{/* Tema navideño */}
 			{seasonalTheme === 'christmas' && <ChristmasLights darkMode={darkMode} />}
 
