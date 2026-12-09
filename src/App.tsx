@@ -16,6 +16,7 @@ import {
 	HalloweenGhost,
 	DiaDeMuertos,
 	LogoLoader,
+	NotFound,
 } from './components';
 import { getSeasonalTheme } from './utils/seasonalTheme';
 import type { Project, Service } from './types';
@@ -58,7 +59,7 @@ function App() {
 		}
 	}, [darkMode]);
 
-	{/* Mostrar el loader y hasta que cargue la página */}
+	{/* Mostrar el loader mínimo 3s (para que el logo se construya) y hasta que cargue la página */}
 	useEffect(() => {
 		let cancelled = false;
 		let fadeTimer: ReturnType<typeof setTimeout>;
@@ -80,6 +81,16 @@ function App() {
 			clearTimeout(fadeTimer);
 		};
 	}, []);
+
+	{/* Cualquier ruta distinta de "/" muestra el 404 (después de todos los hooks) */}
+	if (!['/', '/index.html'].includes(window.location.pathname)) {
+		return (
+			<>
+				<NotFound />
+				<Analytics />
+			</>
+		);
+	}
 
 	return (
 		<>
